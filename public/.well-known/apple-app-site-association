@@ -1,0 +1,20 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["J735UBPG6T.com.dscvr.app"],
+        "components": [
+          { "/": "/place/*" },
+          { "/": "/post/*" },
+          { "/": "/review/*" },
+          { "/": "/event/*" },
+          { "/": "/profile/*" },
+          { "/": "/home" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["J735UBPG6T.com.dscvr.app"]
+  }
+}

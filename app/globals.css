@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0D2D4F;
+  --color-deep: #081e38;
+  --color-pink: #E500A4;
+  --color-blue: #375BDD;
+  --color-violet: #6D4DAD;
+  --color-mint: #66B8BC;
+  --color-ink: rgba(255,255,255,0.92);
+  --color-mute: rgba(255,255,255,0.55);
+  --color-faint: rgba(255,255,255,0.30);
+
+  /* Switzer is the workhorse for both body and display copy. Chillax is
+     still loaded via Fontshare for any place that explicitly opts in
+     (e.g. the rendered logo glyphs), but doesn't take over headlines.
+     Fraunces italic stays as the accent face — applied via .font-editorial
+     to emphasized spans like "read the city.", "story.", "tonight". */
+  --font-display: 'Switzer', var(--font-manrope, ui-sans-serif), system-ui, sans-serif;
+  --font-editorial: var(--font-fraunces, ui-serif), Georgia, serif;
+  --font-body: 'Switzer', var(--font-manrope, ui-sans-serif), system-ui, sans-serif;
+  --font-switzer: 'Switzer', var(--font-manrope, ui-sans-serif), system-ui, sans-serif;
+  --font-chillax: 'Chillax', 'Switzer', var(--font-manrope, ui-sans-serif), system-ui, sans-serif;
+}
+
+:root {
+  --gradient-brand: linear-gradient(135deg, #E500A4 0%, #6D4DAD 50%, #375BDD 100%);
+  --line: rgba(255,255,255,0.08);
+  --line-strong: rgba(255,255,255,0.18);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swipe: cubic-bezier(0.7, 0, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: auto; } /* Lenis handles smooth scroll */
+body {
+  background: #E500A4; /* Pulse Pink — shows through the hero's rounded bottom corners
+                          so the white hero folds directly into the Discover section
+                          with no neutral gap. Subsequent sections are flush so this
+                          canvas only ever shows under the hero. */
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Section corners are scroll-driven on the hero only — see HeroClaim.tsx */
+
+/* Clip horizontal overflow on every section — marquees, decorative cursors,
+   and large headlines may extend past viewport edges; this contains them. */
+main > section { overflow-x: clip; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; background: 0; color: inherit; cursor: pointer; }
+
+::selection { background: var(--color-pink); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-pink); outline-offset: 4px; border-radius: 4px; }
+
+.font-display { font-family: var(--font-display); letter-spacing: -0.03em; }
+.font-editorial { font-family: var(--font-editorial); font-style: italic; font-weight: 500; }
+.font-body { font-family: var(--font-body); }
+.font-switzer { font-family: var(--font-switzer); }
+/* Opt-in Chillax for places that explicitly want the brand display face. */
+.font-chillax { font-family: var(--font-chillax); }
+
+/* Act-label eyebrow — Switzer 600 uppercase wide-tracked, used as the
+   "ACT 04 — THE MAP" overture above each major scene. */
+.act-label {
+  font-family: var(--font-switzer);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+}
+.act-label::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #E500A4; /* Pulse Pink — brand accent dot */
+  flex-shrink: 0;
+}
+
+.text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Hide native cursor when the custom dscvr cursor is mounted (desktop only) */
+@media (hover: hover) and (pointer: fine) {
+  html.dscvr-cursor-on,
+  html.dscvr-cursor-on * { cursor: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
